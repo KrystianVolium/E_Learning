@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skuteczne Negocjacje - Praktyczny Trening</title>
+    <meta name="description" content="Profesjonalny kurs negocjacji - od podstaw do mistrzostwa">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Intro Page -->
+    <div id="intro-page" class="intro-container">
+        <div class="intro-content">
+            <div class="logo-container">
+                <img src="EduBiz_Logo.png" alt="EduBiz Logo" class="logo">
+            </div>
+
+            <div class="welcome-section">
+                <h1 class="intro-title">Zapraszamy do kursu</h1>
+                <h2 class="course-title">Skuteczne Negocjacje – Twój Praktyczny Trening</h2>
+                <p class="intro-description">
+                    Profesjonalny kurs negocjacji, który wyposaży Cię w kompletny zestaw narzędzi
+                    do mistrzowskiego opanowania sztuki negocjacji.
+                </p>
+
+                <div class="intro-form">
+                    <div class="form-field">
+                        <label for="user-name">Jak mamy się do Ciebie zwracać?</label>
+                        <input type="text" id="user-name" placeholder="Wpisz swoje imię..." maxlength="50">
+                    </div>
+                    <button id="start-course-btn" class="start-btn">
+                        <span>Zaczynamy!</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14m-7-7 7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="course-features">
+                    <div class="feature">
+                        <div class="feature-icon">📚</div>
+                        <span>10 modułów</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⏱️</div>
+                        <span>~3 godziny</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <span>Praktyczne ćwiczenia</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏆</div>
+                        <span>Certyfikat ukończenia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Course Container (initially hidden) -->
+    <div id="main-course" class="container" style="display: none;">
+        <aside class="sidebar">
+            <div class="user-welcome">
+                <span id="user-greeting">Witaj w kursie!</span>
+            </div>
+            <h2 id="tytul-kursu">Ładowanie kursu...</h2>
+            <nav id="agenda"></nav>
+            <button id="logout-btn" class="logout-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16,17 21,12 16,7"/>
+                    <path d="M21 12H9"/>
+                </svg>
+                Wyloguj
+            </button>
+        </aside>
+
+        <main class="content">
+            <div id="tresc-rozdzialu">
+                <div class="welcome-content">
+                    <h1>Witaj w kursie!</h1>
+
+                    <p class="welcome-description">
+                        Rozpoczynasz podróż ku opanowaniu sztuki negocjacji. Ten kurs składa się z 10 praktycznych modułów, które wyposaże Cię w kompletny zestaw umiejętności negocjacyjnych.
+                    </p>
+
+                    <h3 class="video-title">📺 Obejrzyj wprowadzenie do kursu</h3>
+                    <p class="video-description">
+                        Zanim przejdziesz do pierwszego modułu, obejrzyj krótkie wideo wprowadzające, które podsumowuje główne tematy i cele całego kursu:
+                    </p>
+
+                    <!-- Wideo powitalne -->
+                    <div class="video-container">
+                        <video controls style="width: 100%; max-width: 800px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+                            <source src="Opanowanie_Sztuki_Negocjacji.mp4" type="video/mp4">
+                            Twoja przeglądarka nie obsługuje odtwarzania wideo.
+                        </video>
+                    </div>
+
+                    <div class="start-learning">
+                        <h3>🚀 Gotowy na start?</h3>
+                        <p>Wybierz <strong>Moduł 1</strong> z menu po lewej stronie, aby rozpocząć naukę od podstaw, lub przejdź do dowolnego modułu, który Cię interesuje.</p>
+                    </div>
+                </div>
+            </div>
+            <button id="przycisk-ukoncz" style="display: none;">Ukończ Moduł</button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
