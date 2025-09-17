@@ -246,7 +246,11 @@ document.addEventListener('DOMContentLoaded', () => {
         trescRozdzialuElem.innerHTML = modul.wprowadzenie || `<h1>${modul.tytul}</h1><p>Wybierz rozdział, aby kontynuować.</p>`;
 
         // Przewiń na górę treści
-        document.querySelector('.content').scrollTo(0, 0);
+        const contentElement = document.querySelector('.content');
+        if (contentElement) {
+            contentElement.scrollTop = 0;
+            contentElement.scrollLeft = 0;
+        }
 
         // Zdejmij zaznaczenie ze wszystkich aktywnych rozdziałów i modułów
         document.querySelectorAll('#agenda a').forEach(a => a.classList.remove('aktywny'));
@@ -264,7 +268,11 @@ document.addEventListener('DOMContentLoaded', () => {
         trescRozdzialuElem.innerHTML = rozdzial.tresc;
 
         // Przewiń na górę treści
-        document.querySelector('.content').scrollTo(0, 0);
+        const contentElement = document.querySelector('.content');
+        if (contentElement) {
+            contentElement.scrollTop = 0;
+            contentElement.scrollLeft = 0;
+        }
 
         // Zaznacza aktywny link w agendzie
         document.querySelectorAll('#agenda a').forEach(a => a.classList.remove('aktywny'));
