@@ -66,8 +66,198 @@
             <div class="user-welcome">
                 <span id="user-greeting">Witaj w kursie!</span>
             </div>
+
+            <!-- Progress Stats -->
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Postęp ogólny</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div id="overall-progress-bar" class="progress-fill"></div>
+                        </div>
+                        <span id="overall-progress-text" class="progress-text">0% ukończone</span>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-mini">
+                        <span class="stat-icon">⭐</span>
+                        <span id="xp-display" class="stat-value">0 XP</span>
+                    </div>
+                    <div class="stat-mini">
+                        <span class="stat-icon">🔥</span>
+                        <span id="streak-display" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-mini">
+                        <span class="stat-icon">🏆</span>
+                        <span id="badges-count" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+
             <h2 id="tytul-kursu">Ładowanie kursu...</h2>
+
+            <!-- Search Panel -->
+            <div id="search-panel" class="search-panel">
+                <div class="search-container">
+                    <div class="search-input-container">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Szukaj w kursie..." />
+                        <button id="search-clear" class="search-clear" style="display: none;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="search-filters" class="search-filters" style="display: none;">
+                        <select id="search-module-filter">
+                            <option value="">Wszystkie moduły</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="search-results" class="search-results" style="display: none;">
+                    <div class="search-results-header">
+                        <span id="search-results-count">0 wyników</span>
+                        <button id="search-close" class="search-close">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="search-results-list" class="search-results-list"></div>
+                </div>
+            </div>
+
             <nav id="agenda"></nav>
+
+            <!-- Bookmarks Panel -->
+            <div id="bookmarks-panel" class="bookmarks-panel">
+                <button id="bookmarks-toggle" class="bookmarks-toggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>Moje zakładki</span>
+                    <span id="bookmarks-count" class="bookmarks-count">0</span>
+                </button>
+                <div id="bookmarks-content" class="bookmarks-content">
+                    <div class="bookmarks-empty">
+                        <p>Brak zakładek</p>
+                        <small>Dodaj zakładki klikając ⭐ przy rozdziałach</small>
+                    </div>
+                    <ul id="bookmarks-list" class="bookmarks-list"></ul>
+                </div>
+            </div>
+
+            <!-- Reminders Panel -->
+            <div id="reminders-panel" class="reminders-panel">
+                <button id="reminders-toggle" class="reminders-toggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                    </svg>
+                    <span>Przypomnienia</span>
+                    <span id="reminders-count" class="reminders-count">0</span>
+                </button>
+                <div id="reminders-content" class="reminders-content">
+                    <div class="reminders-settings">
+                        <h4>Ustawienia przypomnień</h4>
+                        <div class="reminder-setting">
+                            <label>
+                                <input type="checkbox" id="daily-reminder" />
+                                Codzienne przypomnienie o nauce
+                            </label>
+                            <select id="daily-time">
+                                <option value="09:00">9:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="18:00" selected>18:00</option>
+                                <option value="20:00">20:00</option>
+                            </select>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>
+                                <input type="checkbox" id="break-reminder" />
+                                Przypomnienie o przerwach w nauce
+                            </label>
+                            <select id="break-interval">
+                                <option value="15">co 15 min</option>
+                                <option value="30" selected>co 30 min</option>
+                                <option value="45">co 45 min</option>
+                                <option value="60">co 60 min</option>
+                            </select>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>
+                                <input type="checkbox" id="completion-reminder" />
+                                Przypomnienie o ukończeniu modułów
+                            </label>
+                        </div>
+                    </div>
+                    <div class="reminders-list">
+                        <h4>Aktywne przypomnienia</h4>
+                        <div id="active-reminders" class="active-reminders">
+                            <div class="no-reminders">
+                                <p>Brak aktywnych przypomnień</p>
+                                <small>Włącz przypomnienia powyżej</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="theme-toggle-btn" class="theme-toggle-btn">
+                <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <span class="theme-text">Tryb ciemny</span>
+            </button>
+
+            <button id="shortcuts-help-btn" class="shortcuts-help-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                Skróty klawiaturowe (?)
+            </button>
+
+            <button id="pdf-export-btn" class="pdf-export-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10,9 9,9 8,9"/>
+                </svg>
+                Eksportuj do PDF
+            </button>
+
+            <button id="social-share-btn" class="social-share-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path d="M6 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path d="M18 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                    <path d="M8.59 13.51l6.83 3.98"/>
+                    <path d="M15.41 6.51l-6.82 3.98"/>
+                </svg>
+                Udostępnij osiągnięcia
+            </button>
+
+            <button id="return-to-start-btn" class="return-start-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18m-9-9-9 9 9 9"/>
+                </svg>
+                Powrót do początku
+            </button>
             <button id="logout-btn" class="logout-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -105,10 +295,17 @@
                         <p>Wybierz <strong>Moduł 1</strong> z menu po lewej stronie, aby rozpocząć naukę od podstaw, lub przejdź do dowolnego modułu, który Cię interesuje.</p>
                     </div>
                 </div>
+
+                <!-- Navigation buttons będą dodane dynamicznie przez JavaScript -->
+                <div id="welcome-navigation"></div>
             </div>
             <button id="przycisk-ukoncz" style="display: none;">Ukończ Moduł</button>
         </main>
     </div>
+
+    <!-- PDF Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <script src="script.js"></script>
 </body>
